@@ -1,0 +1,38 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+}
+
+.pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border-right: 1px solid #ccc;
+}
+
+.editor,
+.cm-editor {
+  height: 100%;
+}
+
+.status-bar {
+  grid-column: 1 / span 2;
+  padding: 8px 12px;
+  border-top: 1px solid #ccc;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.status-bar .error {
+  color: #b00020;
+}
