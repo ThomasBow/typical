@@ -1,4 +1,4 @@
-import { createTypstCompiler, type TypstCompiler } from "@myriaddreamin/typst.ts";
+import { createTypstCompiler, loadFonts, type TypstCompiler } from "@myriaddreamin/typst.ts";
 import compilerWasmUrl from "@myriaddreamin/typst-ts-web-compiler/wasm?url";
 import { describeError } from "./describeError";
 import type {
@@ -39,9 +39,13 @@ class CompilerService {
   }
 
   private async handleInit(request: InitRequest): Promise<ReadyResponse> {
-    // Fonts: typst.ts loads its default text fonts from a CDN here. Replace
-    // with self-hosted fonts (loadFonts) before collaboration work starts.
-    await this.compiler.init({ getModule: (): string => compilerWasmUrl });
+    // Without loadFonts the compiler has no fonts and every document compiles
+    // to an empty page. This fetches the default text fonts from a CDN.
+    // Replace with self-hosted font URLs before collaboration work starts.
+    await this.compiler.init({
+    getModule: (): string => compilerWasmUrl,
+      beforeBuild: [loadFonts([], { assets: ["text"] })],
+    });
     return { type: "ready", requestId: request.requestId };
   }
 

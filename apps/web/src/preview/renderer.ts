@@ -26,8 +26,11 @@ async function renderIfLatest(container: HTMLElement, vectorData: Uint8Array, re
 
   await renderer.runWithSession(async (session: RenderSession): Promise<void> => {
     renderer.manipulateData({ renderSession: session, action: "reset", data: vectorData });
-    container.replaceChildren();
-    await renderer.renderToSvg({ renderSession: session, container });
+    // Do not use renderToSvg here. It panics unless a global typstProcessSvg
+    // hook exists, which typst.ts does not define. The string API has no such
+    // dependency.
+    const svg: string = await renderer.renderSvg({ renderSession: session });
+    container.innerHTML = svg;
   });
 }
 

@@ -12,7 +12,7 @@ Goal: decide whether client-side WASM compilation is fast enough. No collaborati
 
 ## Layout
 
-- `packages/compiler-worker`: worker, typed message protocol, main-thread client. Consumed as source.
+- `packages/compiler-worker`: worker, typed message protocol, ma2in-thread client. Consumed as source.
 - `apps/web`: React app. CodeMirror editor, SVG preview, status bar with compile timings.
 
 ## Measurement protocol
@@ -28,6 +28,7 @@ Decision gate: if incremental compiles are not well under ~300 ms on realistic d
 
 ## Known gaps
 
+- Preview inserts the compiler's SVG string with `innerHTML`. The scripts embedded in that SVG do not run, so typst.ts's text selection and link handling are absent. Revisit when documents from other users are rendered (sandboxing or sanitizing) and when adding click-to-source.
 - Default text fonts load from a CDN at runtime. Self-host with `loadFonts` before collaboration work, so every client uses the same fonts.
 - Preview re-renders the full SVG on each compile. typst.ts supports incremental vector deltas (`merge` action, `withIncrementalServer`). Evaluate after the baseline numbers.
 - Only `/main.typ` is editable. `/lib.typ` is a fixed second file to exercise multi-file resolution.

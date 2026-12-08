@@ -10,7 +10,8 @@
     "dev": "npm run dev --workspace @typst-collab/web",
     "build": "npm run build --workspace @typst-collab/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
